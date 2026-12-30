@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Row Ruler",
+  "version": "2.3.1",
+  "description": "Puts a reading ruler on top of any website, including its PDF viewer.",
+  "minimum_chrome_version": "125",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Turn the ruler on or off"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+R"
+      },
+      "description": "Turn the ruler on or off"
+    },
+    "up": {
+      "suggested_key": {
+        "default": "Alt+Up"
+      },
+      "description": "Move the ruler up one row"
+    },
+    "down": {
+      "suggested_key": {
+        "default": "Alt+Down"
+      },
+      "description": "Move the ruler down one row"
+    }
+  }
+}

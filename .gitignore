@@ -1,0 +1,6 @@
+# Earlier version, no longer part of the extension
+old-pdf-viewer/
+# Built packages
+*.zip
+*.crx
+*.pem
