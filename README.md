@@ -25,7 +25,7 @@ To use it on PDFs saved on your computer, open the extension's **Details** and t
 
 ## Privacy
 
-Row Ruler collects no data. See the [privacy policy](docs/privacy-policy.html).
+Row Ruler collects no data. See the [privacy policy](https://al-ashir-intisar.github.io/row-ruler/privacy-policy.html).
 
 ## Files
 

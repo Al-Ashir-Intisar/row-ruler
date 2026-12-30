@@ -57,7 +57,11 @@ GOOD TO KNOW
 
 **Marquee promo tile:** `promo-marquee-1400x560.png`
 
-**Official URL, Homepage URL, Support URL:** leave empty, unless you have a website
+**Official URL:** leave empty
+
+**Homepage URL:** https://github.com/Al-Ashir-Intisar/row-ruler
+
+**Support URL:** https://github.com/Al-Ashir-Intisar/row-ruler/issues
 
 **Mature content:** off
 
@@ -95,7 +99,7 @@ Used to remember the user's ruler settings (style, color, height and column line
 
 **Certifications:** read the three statements and tick them. All three are true for this extension: it doesn't sell or transfer user data, doesn't use it for unrelated purposes, and doesn't use it for lending decisions.
 
-**Privacy policy URL:** the public link to your privacy policy page (source: `docs/privacy-policy.html`)
+**Privacy policy URL:** https://al-ashir-intisar.github.io/row-ruler/privacy-policy.html
 
 ## Distribution
 
