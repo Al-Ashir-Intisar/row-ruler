@@ -32,3 +32,7 @@ Row Ruler collects no data. See the [privacy policy](https://al-ashir-intisar.gi
 - `manifest.json`, `background.js`, `ruler.js`, `icons/`: the extension
 - `docs/`: the privacy policy page, served by GitHub Pages
 - `store/`: Chrome Web Store text and images
+
+## License
+
+[MIT](LICENSE)
