@@ -2,7 +2,7 @@
 
 ## Package
 
-Upload `row-ruler-store-2.3.1.zip`.
+Upload `row-ruler-store-2.4.0.zip`.
 
 ## Store listing
 
@@ -29,7 +29,8 @@ HOW TO USE IT
 SHORTCUTS
 Alt + R: turn the ruler on or off
 Alt + Up / Alt + Down: move the ruler by its own height
-You can change these at chrome://extensions/shortcuts
+Click ? in the control bar to see every control.
+You can change the shortcuts at chrome://extensions/shortcuts
 
 PRIVATE BY DESIGN
 Row Ruler collects no data. It runs only in tabs where you turn it on, and your settings stay on your device.

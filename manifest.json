@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Row Ruler",
-  "version": "2.3.1",
+  "version": "2.4.0",
   "description": "Puts a reading ruler on top of any website, including its PDF viewer.",
   "minimum_chrome_version": "125",
   "icons": {

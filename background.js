@@ -34,11 +34,16 @@ chrome.action.onClicked.addListener(async (tab) => ((await isOn(tab.id)) ? turnO
 
 chrome.commands.onCommand.addListener((command, tab) => {
   if (tab?.id) chrome.tabs.sendMessage(tab.id, command).catch(() => {});
+});
 
-chrome.runtime.onMessage.addListener((message, { tab }) => {
+chrome.runtime.onMessage.addListener((message, { tab }, reply) => {
   if (!tab) return;
   if (message === "close") turnOff(tab.id);
-});
+  if (message === "shortcuts") {
+    // The user can change these in Chrome, so the help pop-up asks for the real ones.
+    chrome.commands.getAll().then((all) => reply(Object.fromEntries(all.map((c) => [c.name, c.shortcut]))));
+    return true; // the reply comes later
+  }
 });
 
 // Keep the ruler when the tab moves to another page of the same site. On a different site

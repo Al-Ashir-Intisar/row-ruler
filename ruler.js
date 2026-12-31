@@ -51,6 +51,16 @@
         input[type=range] { width: 90px; }
         :focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; }
         #shield { position: fixed; inset: 0; pointer-events: auto; }
+        #help { position: fixed; inset: 0; margin: auto; width: min(560px, calc(100vw - 32px)); height: fit-content; max-height: calc(100vh - 32px);
+          overflow: auto; overscroll-behavior: contain; padding: 18px 22px 20px; pointer-events: auto; font: 14px/1.45 system-ui, sans-serif; color: #1e293b;
+          background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; box-shadow: 0 10px 40px #0005; }
+        #help header { display: flex; justify-content: space-between; align-items: center; }
+        #help h2 { margin: 0; font-size: 18px; }
+        #help h3 { margin: 16px 0 4px; font-size: 14px; }
+        #help table { width: 100%; border-collapse: collapse; }
+        #help td { padding: 5px 0; border-top: 1px solid #e2e8f0; vertical-align: top; }
+        #help td:first-child { width: 42%; padding-right: 14px; font-weight: 600; }
+        #help p { margin: 14px 0 0; color: #475569; }
         [hidden] { display: none !important; }
       </style>
       <div id="shield" hidden></div>
@@ -65,7 +75,43 @@
         <input type="color" id="color" aria-label="Ruler color">
         <label>Height <input type="range" id="height" min="4" max="80"></label>
         <label><input type="checkbox" id="vline"> Column line</label>
+        <button id="helpOpen" title="Show all controls" aria-label="Show all controls" aria-expanded="false">?</button>
         <button id="close" title="Turn the ruler off (Alt+R)" aria-label="Turn the ruler off">✕</button>
+      </div>
+      <div id="help" role="dialog" aria-labelledby="helpTitle" hidden>
+        <header><h2 id="helpTitle">Row Ruler controls</h2><button id="helpClose" aria-label="Close help">✕</button></header>
+        <h3>Keyboard shortcuts</h3>
+        <table>
+          <tr><td data-key="_execute_action">Alt+R</td><td>Turn the ruler on or off</td></tr>
+          <tr><td data-key="up">Alt+Up</td><td>Move the ruler up by its own height</td></tr>
+          <tr><td data-key="down">Alt+Down</td><td>Move the ruler down by its own height</td></tr>
+          <tr><td>Esc</td><td>Close this pop-up</td></tr>
+        </table>
+        <h3>Mouse: ruler</h3>
+        <table>
+          <tr><td>Drag ↕ (left edge)</td><td>Move the ruler</td></tr>
+          <tr><td>Click ↕</td><td>Unpin the ruler so it follows the mouse</td></tr>
+          <tr><td>Drag ▲ (right side)</td><td>Move only the top edge</td></tr>
+          <tr><td>Drag ▼ (right side)</td><td>Move only the bottom edge</td></tr>
+        </table>
+        <h3>Mouse: column line</h3>
+        <table>
+          <tr><td>Drag ↔ (top)</td><td>Move the column line</td></tr>
+          <tr><td>Click ↔</td><td>Unpin the column line so it follows the mouse</td></tr>
+        </table>
+        <h3>Mouse: control bar</h3>
+        <table>
+          <tr><td>Drag ⠿</td><td>Move the control bar</td></tr>
+          <tr><td>Style menu</td><td>Highlight the row, underline it, or dim the rest</td></tr>
+          <tr><td>Color box</td><td>Change the ruler color</td></tr>
+          <tr><td>Height slider</td><td>Make the ruler thinner or taller</td></tr>
+          <tr><td>Column line checkbox</td><td>Show or hide the column line</td></tr>
+          <tr><td>?</td><td>Open or close this pop-up</td></tr>
+          <tr><td>✕</td><td>Turn the ruler off</td></tr>
+          <tr><td>Row Ruler toolbar icon</td><td>Turn the ruler on or off</td></tr>
+        </table>
+        <p>While the ruler or column line is unpinned, click anywhere on the page to pin it. That click won't reach the page.</p>
+        <p>To change the shortcuts, open chrome://extensions/shortcuts.</p>
       </div>`;
     const $ = (id) => root.getElementById(id);
     const bar = $("bar");
@@ -105,6 +151,32 @@
       api.hide();
       try { chrome.runtime.sendMessage("close").catch(() => {}); } catch { /* extension was reloaded */ }
     };
+
+    async function openHelp() {
+      setLoose(null); // so the ruler doesn't move behind the pop-up
+      $("help").hidden = false;
+      $("help").scrollTop = 0;
+      $("helpOpen").setAttribute("aria-expanded", "true");
+      $("helpClose").focus();
+      try {
+        const keys = await chrome.runtime.sendMessage("shortcuts");
+        for (const cell of root.querySelectorAll("[data-key]")) cell.textContent = keys[cell.dataset.key] || "No shortcut set";
+      } catch { /* extension was reloaded: keep the default shortcuts */ }
+    }
+    function closeHelp() {
+      if ($("help").hidden) return;
+      $("help").hidden = true;
+      $("helpOpen").setAttribute("aria-expanded", "false");
+      $("helpOpen").focus();
+    }
+    $("helpOpen").onclick = () => ($("help").hidden ? openHelp() : closeHelp());
+    $("helpClose").onclick = closeHelp;
+    window.addEventListener("keydown", (e) => {
+      if (!on || e.key !== "Escape" || $("help").hidden) return;
+      e.preventDefault();
+      e.stopImmediatePropagation(); // the page shouldn't react to this Esc too
+      closeHelp();
+    }, true);
 
     // While something moves with the mouse, a see-through shield covers the page so embedded viewers
     // can't swallow the mouse.
@@ -174,7 +246,7 @@
 
     const api = {
       show() { document.documentElement.append(host); host.showPopover(); draw(); },
-      hide() { loose = null; dragging = false; updateShield(); host.remove(); },
+      hide() { closeHelp(); loose = null; dragging = false; updateShield(); host.remove(); },
       command(name) {
         if (name === "up" || name === "down") moveTo(y + (name === "up" ? -1 : 1) * settings.height);
       },

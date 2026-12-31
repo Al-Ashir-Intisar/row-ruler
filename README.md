@@ -21,6 +21,7 @@ To use it on PDFs saved on your computer, open the extension's **Details** and t
 | Click the left tab | Picks the ruler up so it follows the mouse; click again to pin it |
 | Drag the two right tabs | Moves the top or bottom edge |
 | Drag the top tab | Moves the column line |
+| Click **?** in the control bar | Shows every shortcut and mouse action |
 | Alt + Up / Alt + Down | Moves the ruler by its own height |
 
 ## Privacy
